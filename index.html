@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trần Nguyễn Tuấn Khải</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:linear-gradient(135deg,#020617,#0f172a,#111827);
+  color:white;
+
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  min-height:100vh;
+}
+
+.bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.circle{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.05);
+  animation:float 15s linear infinite;
+}
+
+.circle:nth-child(1){
+  width:250px;
+  height:250px;
+  left:10%;
+  top:10%;
+}
+
+.circle:nth-child(2){
+  width:350px;
+  height:350px;
+  right:5%;
+  top:20%;
+  animation-duration:20s;
+}
+
+.circle:nth-child(3){
+  width:180px;
+  height:180px;
+  bottom:10%;
+  left:40%;
+  animation-duration:12s;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0) rotate(0deg);
+  }
+
+  100%{
+    transform:translateY(-120px) rotate(360deg);
+  }
+}
+
+.container{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px 15px;
+}
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(7px);
+  border-radius:30px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(0,0,0,0.5);
+  animation:fade 1.2s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.avatar-box{
+  position:relative;
+  width:170px;
+  height:170px;
+  margin:auto;
+  margin-bottom:25px;
+}
+
+.music-wave{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:3px solid #38bdf8;
+  animation:wave 2s infinite;
+}
+
+.music-wave:nth-child(2){
+  animation-delay:1s;
+}
+
+@keyframes wave{
+  0%{
+    transform:scale(1);
+    opacity:1;
+  }
+
+  100%{
+    transform:scale(1.4);
+    opacity:0;
+  }
+}
+
+.avatar{
+  position:absolute;
+  inset:15px;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid white;
+  box-shadow:0 0 25px #38bdf8;
+}
+
+h1{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.typing{
+  color:#38bdf8;
+  font-weight:600;
+  min-height:30px;
+  margin-bottom:20px;
+}
+
+p{
+  color:#cbd5e1;
+  line-height:1.7;
+  margin-bottom:25px;
+  font-size:0.95rem;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.box{
+  background:rgba(255,255,255,0.06);
+  padding:15px 10px;
+  border-radius:18px;
+  transition:0.3s;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.box:hover{
+  transform:translateY(-6px) scale(1.05);
+  background:#38bdf8;
+  box-shadow:0 0 20px #38bdf8;
+}
+
+.box h2{
+  font-size:1.2rem;
+}
+
+.box span{
+  font-size:0.8rem;
+}
+
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.socials a{
+  text-decoration:none;
+  color:white;
+  background:rgba(255,255,255,0.08);
+  padding:12px 18px;
+  border-radius:14px;
+  transition:0.3s;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.socials a:hover{
+  background:#38bdf8;
+  transform:translateY(-5px);
+  box-shadow:0 0 20px #38bdf8;
+}
+
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+
+  width:65px;
+  height:65px;
+
+  border:none;
+
+  border-radius:22px;
+
+  background:rgba(56,189,248,0.15);
+
+  backdrop-filter:blur(10px);
+
+  color:white;
+
+  font-size:28px;
+
+  cursor:pointer;
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+    0 0 15px rgba(56,189,248,0.5);
+
+  transition:0.3s;
+
+  z-index:1000;
+}
+.music-btn:hover{
+
+  transform:
+    scale(1.08)
+    translateY(-3px);
+
+  box-shadow:
+    0 0 25px #38bdf8;
+
+  background:#38bdf8;
+}
+@keyframes pulse{
+  0%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.1);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
+
+.popup{
+  position:fixed;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#38bdf8;
+  color:white;
+  padding:14px 22px;
+  border-radius:15px;
+  box-shadow:0 0 20px #38bdf8;
+  z-index:9999;
+  animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+  from{
+    opacity:0;
+    transform:translate(-50%,-20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translate(-50%,0);
+  }
+}
+
+footer{
+  margin-top:25px;
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+.movie-gallery{
+
+  cursor:pointer;
+
+  transition:0.45s ease;
+
+  border:2px solid #38bdf8;
+
+  box-shadow:
+    0 0 12px rgba(56,189,248,0.5),
+    0 0 25px rgba(56,189,248,0.3);
+}
+.movie-track img:hover{
+
+  transform:
+    scale(1.14)
+    translateY(-12px);
+
+  z-index:99;
+
+  filter:
+    brightness(1.1)
+    saturate(1.2);
+
+  box-shadow:
+    0 0 20px #38bdf8,
+    0 0 45px #38bdf8,
+    0 0 80px rgba(56,189,248,0.8);
+
+}
+
+.movie-gallery{
+
+  width:100%;
+
+  overflow:hidden;
+
+  position:relative;
+
+  margin-top:30px;
+}
+
+.movie-track{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  width:max-content;
+
+  animation:slideLeft 25s linear infinite;
+}
+
+.movie-track img{
+
+  width:140px;
+
+  height:200px;
+
+  object-fit:cover;
+
+  border-radius:24px;
+
+  flex-shrink:0;
+
+  cursor:pointer;
+
+  transition:0.45s ease;
+
+  border:2px solid #38bdf8;
+
+  box-shadow:
+    0 0 12px rgba(56,189,248,0.5),
+    0 0 25px rgba(56,189,248,0.3);
+}
+
+/* hover phóng to */
+
+.movie-track img:hover{
+
+  transform:
+    scale(1.12)
+    translateY(-10px);
+
+  z-index:10;
+
+  box-shadow:
+    0 0 20px #38bdf8,
+    0 0 45px #38bdf8,
+    0 0 70px rgba(56,189,248,0.7);
+}
+
+/* rê chuột thì dừng */
+
+.movie-gallery:hover .movie-track{
+
+  animation-play-state:paused;
+}
+
+/* animation chạy PHẢI -> TRÁI */
+
+@keyframes slideLeft{
+
+  0%{
+    transform:translateX(0);
+  }
+
+  100%{
+    transform:translateX(-50%);
+  }
+}
+
+/* mobile */
+
+@media(max-width:500px){
+
+  .movie-track img{
+
+    width:120px;
+
+    height:170px;
+  }
+}
+.gallery img:hover{
+
+  transform:
+    scale(1.06)
+    translateY(-5px);
+
+  box-shadow:
+    0 0 20px #38bdf8,
+    0 0 45px #38bdf8;
+}
+
+.gallery img:nth-child(1){
+  animation-delay:0.2s;
+}
+
+.gallery img:nth-child(2){
+  animation-delay:0.4s;
+}
+
+.gallery img:nth-child(3){
+  animation-delay:0.6s;
+}
+
+@keyframes showImage{
+
+  from{
+
+    opacity:0;
+
+    transform:
+      translateY(40px)
+      scale(0.8);
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+.image-viewer{
+
+  position:fixed;
+
+  inset:0;
+
+  background:
+    rgba(2,6,23,0.92);
+
+  backdrop-filter:blur(12px);
+
+  display:none;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:999999;
+
+  padding:20px;
+}
+
+.image-viewer img{
+
+  width:auto;
+
+  height:auto;
+
+  max-width:65vw;
+
+  max-height:25vh;
+
+  object-fit:contain;
+
+  border-radius:30px;
+
+  border:3px solid #38bdf8;
+
+  background:#0f172a;
+
+  box-shadow:
+    0 0 25px #38bdf8,
+    0 0 60px rgba(56,189,248,0.7);
+
+  animation:zoom 0.35s ease;
+}
+
+@keyframes zoom{
+
+  from{
+
+    transform:
+      scale(0.7);
+
+    opacity:0;
+  }
+
+  to{
+
+    transform:
+      scale(1);
+
+    opacity:1;
+  }
+
+}
+
+@keyframes zoom{
+
+  from{
+    transform:scale(0.5);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+
+}
+
+.hidden{
+  display:none;
+}
+
+@media(max-width:500px){
+
+  .card{
+    width:100%;
+    max-width:100%;
+    border-radius:25px;
+    padding:28px 18px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .socials{
+    flex-direction:column;
+  }
+
+  .socials a{
+    width:100%;
+  }
+
+}
+
+.guestbook{
+  margin-top:30px;
+  text-align:left;
+}
+
+.guestbook h2{
+  margin-bottom:15px;
+  color:#38bdf8;
+}
+
+.guestbook input,
+.guestbook textarea{
+
+  width:100%;
+
+  padding:14px;
+
+  margin-bottom:12px;
+
+  border:none;
+
+  border-radius:15px;
+
+  background:rgba(255,255,255,0.08);
+
+  color:white;
+
+  outline:none;
+}
+
+.guestbook textarea{
+  height:120px;
+  resize:none;
+}
+
+.guestbook button{
+
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:15px;
+
+  background:#38bdf8;
+
+  color:white;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.guestbook button:hover{
+
+  transform:scale(1.03);
+
+  box-shadow:0 0 20px #38bdf8;
+}
+
+.message{
+
+  background:rgba(255,255,255,0.06);
+
+  padding:15px;
+
+  border-radius:18px;
+
+  margin-top:15px;
+
+  animation:showMessage 0.4s ease;
+}
+
+.message h3{
+  color:#38bdf8;
+  margin-bottom:8px;
+}
+
+@keyframes showMessage{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.menu{
+  position:fixed;
+
+  top:20px;
+  left:20px;
+
+  z-index:9999;
+}
+
+.menu button{
+
+  padding:12px 18px;
+
+  border:none;
+
+  border-radius:16px;
+
+  background:rgba(56,189,248,0.15);
+
+  backdrop-filter:blur(10px);
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+    0 0 15px rgba(56,189,248,0.4);
+
+  transition:0.3s;
+}
+
+.menu button:hover{
+
+  transform:
+    translateY(-3px)
+    scale(1.05);
+
+  background:#38bdf8;
+}
+.message button{
+
+  margin-top:12px;
+
+  padding:8px 14px;
+
+  border:none;
+
+  border-radius:12px;
+
+  background:#ef4444;
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.message button:hover{
+
+  transform:scale(1.05);
+
+  box-shadow:0 0 15px #ef4444;
+}
+.loader{
+
+  position:fixed;
+  inset:0;
+
+  background:#020617;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:999999;
+
+  transition:1s;
+}
+
+.loader h1{
+    position:relative;
+z-index:2;
+
+  color:#38bdf8;
+
+  font-size:2rem;
+
+  text-align:center;
+
+  animation:pulseText 1.5s infinite;
+}
+
+@keyframes pulseText{
+
+  0%{
+    opacity:0.5;
+    transform:scale(0.95);
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1.05);
+  }
+
+  100%{
+    opacity:0.5;
+    transform:scale(0.95);
+  }
+
+}
+.status{
+
+  margin-bottom:20px;
+
+  padding:12px;
+
+  border-radius:16px;
+
+  background:
+    rgba(56,189,248,0.12);
+
+  border:
+    1px solid rgba(255,255,255,0.1);
+
+  color:#cbd5e1;
+
+  font-size:0.9rem;
+
+  animation:statusGlow 2s infinite;
+}
+
+@keyframes statusGlow{
+
+  0%{
+    box-shadow:0 0 5px rgba(56,189,248,0.2);
+  }
+
+  50%{
+    box-shadow:0 0 20px rgba(56,189,248,0.6);
+  }
+
+  100%{
+    box-shadow:0 0 5px rgba(56,189,248,0.2);
+  }
+
+}
+.daily-note{
+
+  margin-top:25px;
+
+  padding:16px;
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  color:#cbd5e1;
+
+  line-height:1.7;
+
+  font-size:0.92rem;
+
+  animation:fade 1s ease;
+}
+@keyframes flyHeart{
+
+  0%{
+    transform:
+      translateY(0)
+      scale(1);
+
+    opacity:1;
+  }
+
+  100%{
+    transform:
+      translateY(-600px)
+      scale(1.8);
+
+    opacity:0;
+  }
+
+}
+.notify{
+
+  position:fixed;
+
+  top:20px;
+  right:20px;
+
+  background:
+    rgba(15,23,42,0.95);
+
+  padding:14px 18px;
+
+  border-radius:16px;
+
+  border:
+    1px solid rgba(255,255,255,0.1);
+
+  color:white;
+
+  z-index:999999;
+
+  display:none;
+
+  animation:fade 0.5s ease;
+}
+}
+/* MENU KỈ NIỆM */
+
+.memory-menu{
+
+  position:fixed;
+
+  top:20px;
+
+  right:20px;
+
+  z-index:9999;
+}
+
+.memory-menu button{
+
+  padding:12px 20px;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(12px);
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.35s;
+
+  border:
+    1px solid rgba(255,255,255,0.12);
+
+  box-shadow:
+    0 0 18px rgba(56,189,248,0.35);
+}
+
+.memory-menu button:hover{
+
+  transform:
+    translateY(-4px)
+    scale(1.05);
+
+  background:#38bdf8;
+
+  box-shadow:
+    0 0 25px #38bdf8;
+}
+
+/* PHẦN KỈ NIỆM */
+
+.memory-section{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(2,6,23,0.88);
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:999999;
+
+  padding:15px;
+}
+
+.memory-card{
+
+  width:100%;
+
+  max-width:700px;
+
+  background:#0f172a;
+
+  border-radius:28px;
+
+  padding:18px;
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  box-shadow:0 0 25px rgba(56,189,248,0.25);
+
+  animation:fade 0.4s ease;
+}
+
+.memory-card video{
+
+  width:100%;
+
+  border-radius:20px;
+
+  max-height:70vh;
+
+  object-fit:cover;
+}
+/* ẨN */
+
+.hidden{
+
+  display:none;
+}
+.memory-close-wrap{
+
+  width:100%;
+
+  display:flex;
+
+  justify-content:center;
+
+  margin-top:18px;
+}
+
+.close-memory{
+
+  width:140px;
+
+  height:44px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:#38bdf8;
+
+  color:white;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.close-memory:hover{
+
+  transform:
+    scale(1.05);
+
+  box-shadow:
+    0 0 20px #38bdf8;
+}
+
+.close-memory:hover{
+
+  transform:
+    scale(1.05)
+    translateY(-2px);
+
+  box-shadow:
+    0 0 25px #38bdf8;
+}
+.memory-card{
+
+  animation:
+    fade 0.5s ease,
+    zoomMemory 0.5s ease;
+}
+
+@keyframes zoomMemory{
+
+  from{
+
+    transform:
+      scale(0.85)
+      translateY(40px);
+
+    opacity:0;
+  }
+
+  to{
+
+    transform:
+      scale(1)
+      translateY(0);
+
+    opacity:1;
+  }
+
+}
+/* ẢNH BAY */
+
+.floating-photos{
+
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  z-index:-1;
+}
+
+.floating-photos img{
+
+  position:absolute;
+
+  width:120px;
+
+  height:170px;
+
+  object-fit:cover;
+
+  border-radius:22px;
+
+  border:2px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+    0 0 20px rgba(56,189,248,0.35);
+
+  animation:
+    floatPhoto linear infinite;
+
+  opacity:0.75;
+
+  filter:blur(0.3px);
+}
+
+/* RANDOM VỊ TRÍ */
+
+.floating-photos img:nth-child(1){
+
+  left:5%;
+
+  top:12%;
+
+  animation-duration:18s;
+
+  transform:rotate(-10deg);
+}
+
+.floating-photos img:nth-child(2){
+
+  right:8%;
+
+  top:18%;
+
+  animation-duration:22s;
+
+  transform:rotate(12deg);
+}
+
+.floating-photos img:nth-child(3){
+
+  left:12%;
+
+  bottom:10%;
+
+  animation-duration:20s;
+
+  transform:rotate(-8deg);
+}
+
+.floating-photos img:nth-child(4){
+
+  right:12%;
+
+  bottom:15%;
+
+  animation-duration:24s;
+
+  transform:rotate(10deg);
+}
+
+.floating-photos img:nth-child(5){
+
+  left:38%;
+
+  top:5%;
+
+  width:90px;
+
+  height:130px;
+
+  opacity:0.45;
+
+  animation-duration:26s;
+}
+
+/* ẢNH BAY */
+
+.floating-photos{
+
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  z-index:-1;
+}
+
+.floating-photos img{
+
+  position:absolute;
+
+  width:120px;
+
+  height:170px;
+
+  object-fit:cover;
+
+  border-radius:22px;
+
+  border:2px solid rgba(255,255,255,0.45);
+
+  opacity:0.8;
+
+  box-shadow:
+    0 0 22px rgba(56,189,248,0.35);
+
+  animation:
+    movePhoto linear infinite;
+}
+
+/* TỪNG ẢNH */
+
+.floating-photos img:nth-child(1){
+
+  left:-20%;
+
+  top:8%;
+
+  transform:rotate(-12deg);
+
+  animation-duration:22s;
+}
+
+.floating-photos img:nth-child(2){
+
+  right:-20%;
+
+  top:18%;
+
+  transform:rotate(12deg);
+
+  animation-duration:26s;
+}
+
+.floating-photos img:nth-child(3){
+
+  left:-25%;
+
+  bottom:12%;
+
+  transform:rotate(-8deg);
+
+  animation-duration:24s;
+}
+
+.floating-photos img:nth-child(4){
+
+  right:-25%;
+
+  bottom:14%;
+
+  transform:rotate(8deg);
+
+  animation-duration:28s;
+}
+
+.floating-photos img:nth-child(5){
+
+  left:35%;
+
+  top:-20%;
+
+  width:90px;
+
+  height:130px;
+
+  opacity:0.45;
+
+  animation-duration:30s;
+}
+
+.floating-photos img:nth-child(6){
+
+  left:45%;
+
+  bottom:-20%;
+
+  width:80px;
+
+  height:120px;
+
+  opacity:0.35;
+
+  animation-duration:32s;
+}
+
+/* CHUYỂN ĐỘNG */
+
+@keyframes movePhoto{
+
+  0%{
+
+    transform:
+      translate(0,0)
+      rotate(0deg);
+  }
+
+  25%{
+
+    transform:
+      translate(40px,-30px)
+      rotate(6deg);
+  }
+
+  50%{
+
+    transform:
+      translate(0,-60px)
+      rotate(-6deg);
+  }
+
+  75%{
+
+    transform:
+      translate(-40px,-30px)
+      rotate(5deg);
+  }
+
+  100%{
+
+    transform:
+      translate(0,0)
+      rotate(0deg);
+  }
+
+}
+
+@keyframes floatPhoto{
+
+  0%{
+
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+  50%{
+
+    transform:
+      translateY(-30px)
+      rotate(4deg);
+  }
+
+  100%{
+
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+}
+.loader{
+
+  transition:1s ease;
+}
+/* HÀNG NGANG */
+
+.mini-cards{
+
+  display:flex;
+
+  gap:12px;
+
+  margin-top:25px;
+
+  width:100%;
+}
+
+/* CARD NHỎ */
+
+.mini-cards .info-box{
+
+  flex:1;
+
+  padding:20px 10px;
+
+  border-radius:22px;
+
+  min-height:120px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  text-align:center;
+}
+
+/* CHỮ */
+
+.mini-cards .info-box h2{
+
+  font-size:1.2rem;
+
+  margin-bottom:8px;
+}
+
+.mini-cards .info-box p{
+
+  font-size:0.9rem;
+}
+@media(max-width:600px){
+
+  .mini-cards{
+
+    gap:8px;
+  }
+
+  .mini-cards .info-box{
+
+    padding:15px 6px;
+
+    min-height:100px;
+  }
+
+  .mini-cards .info-box h2{
+
+    font-size:1rem;
+  }
+
+}
+</style>
+</head>
+
+<body>
+<div class="notify" id="notify"></div>
+<div class="loader" id="loader">
+<div class="floating-photos">
+
+  <img src="tk9.jpg">
+  <img src="tk12.jpg">
+  <img src="tk13.jpg">
+  <img src="tk14.jpg">
+  <img src="tk15.jpg">
+  <img src="tk16.jpg">
+
+</div>
+
+  <h1>WELCOME TO TKHAI WORLD 👈</h1>
+
+</div>
+<div class="menu">
+
+  <button onclick="toggleGuestbook()">
+    💌 Nhật Kí
+  </button>
+
+</div>
+
+<div class="bg">
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="avatar-box">
+      <div class="music-wave"></div>
+      <div class="music-wave"></div>
+
+      <img src="tkhai.png" class="avatar">
+    </div>
+
+    <h1>Trần Nguyễn Tuấn Khải ☘️</h1>
+
+    <div class="typing"></div>
+<div class="status" id="status">
+
+  🟢 Đang online và yêu đời ☘️
+
+</div>
+    <p>
+      Xin chào 👋<br><br>
+
+     Mình là Trần Nguyễn Tuấn Khải — một người luôn thích sự vui vẻ, tự do và những điều tích cực trong cuộc sống 😄 Mình mong sau này sẽ có một cuộc sống ổn định, được đi nhiều nơi, gặp nhiều người mới và làm những điều mình thíc 
+  
+    </p>
+
+    <div class="stats">
+<div class="mini-cards">
+      <div class="box" onclick="showMessage('💸 100tỏi đang chờ tôi🙃  ')">
+        <h2>Tương Lai</h2>
+        <span>💵💵</span>
+      </div>
+
+      <div class="box" onclick="showMessage('🔥 Luôn cố gắng mỗi ngày!')">
+        <h2>Lửa</h2>
+        <span>🔥</span>
+      </div>
+
+      <div class="box" onclick="showMessage('☘️ Cảm ơn bạn đã ghé thăm!')">
+        <h2>☘️☘️</h2>
+        <span>Nhiệt Huyết</span>
+      </div>
+
+    </div>
+</div>
+
+    <div class="socials">
+
+      <a href="https://www.facebook.com/share/18b62Fvh87/" target="_blank">
+        Facebook
+      </a>
+
+    </div>
+<div class="daily-note" id="dailyNote"></div>
+    <footer>
+      ❤️💌❤️💌❤️💌❤️
+    </footer>
+<div class="movie-gallery">
+
+  <div class="movie-track">
+
+    <img src="tk1.jpg" onclick="openImage(this.src)">
+    <img src="tk2.jpg" onclick="openImage(this.src)">
+    <img src="tk3.jpg" onclick="openImage(this.src)">
+    <img src="tk4.jpg" onclick="openImage(this.src)">
+    <img src="tk5.jpg" onclick="openImage(this.src)">
+<img src="tk6.jpg" onclick="openImage(this.src)">
+   <img src="tk7.jpg" onclick="openImage(this.src)">
+    <img src="tk8.jpg" onclick="openImage(this.src)">
+
+
+
+
+    <!-- lặp lại -->
+
+    <img src="tk1.jpg" onclick="openImage(this.src)">
+    <img src="tk2.jpg" onclick="openImage(this.src)">
+    <img src="tk3.jpg" onclick="openImage(this.src)">
+    <img src="tk4.jpg" onclick="openImage(this.src)">
+    <img src="tk5.jpg" onclick="openImage(this.src)">
+      <img src="tk6.jpg" onclick="openImage(this.src)">
+    <img src="tk7.jpg" onclick="openImage(this.src)">
+     <img src="tk8.jpg" onclick="openImage(this.src)">
+
+
+
+  </div>
+
+</div>
+<!-- MENU KỈ NIỆM -->
+
+<div class="memory-menu">
+
+  <button onclick="openMemory()">
+    💌Nhấn đi💌
+  </button>
+
+</div>
+
+<!-- PHẦN VIDEO -->
+
+<div
+  class="memory-section hidden"
+  id="memorySection"
+>
+
+  <div class="memory-card">
+
+    <h2>💌 Góc Kỉ Niệm</h2>
+
+    <p>
+      Những khoảnh khắc đáng nhớ ☘️
+    </p>
+
+    <video
+      id="memoryVideo"
+      controls
+      playsinline
+    >
+      <source
+        src="https://files.catbox.moe/p4ajkv.mp4"
+        type="video/mp4"
+      >
+    </video>
+
+    <!-- NÚT ĐÓNG -->
+
+    <div class="memory-close-wrap">
+
+      <button
+        class="close-memory"
+        onclick="closeMemory(event)"
+      >
+        Đóng ✨
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<div class="image-viewer" id="viewer" onclick="closeImage()">
+
+  <img id="viewer-img">
+
+</div>
+  <div class="guestbook hidden" id="guestbook">
+
+  <h2>💌 Sổ Lưu Bút</h2>
+
+  <input
+    type="text"
+    id="name"
+    placeholder="Tên của bạn..."
+  >
+
+  <textarea
+    id="message"
+    placeholder="HÃY VIẾT GÌ ĐÓ..."
+  ></textarea>
+
+  <button onclick="addMessage()">
+    Gửi 💌
+  </button>
+
+  <div id="messages"></div>
+
+</div>
+
+  </div>
+
+<button class="music-btn"onclick="toggleMusic()">
+  ♫
+</button>
+
+<audio id="music"></audio>
+
+<script>
+ function openImage(src){
+
+  document.getElementById("viewer").style.display = "flex";
+
+  document.getElementById("viewer-img").src = src;
+
+}
+
+function closeImage(){
+
+  document.getElementById("viewer").style.display = "none";
+
+}
+const texts = [
+  "QUẢNG NGÃI💌",
+  "26-05-08 😄",
+  "Thiếu mỗi tiền và nhan sắc😃😄😃😄😃😄☘️😑",
+  "MAY MĂN 🤩 ☘️"
+];
+
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+
+(function type(){
+
+  if(count === texts.length){
+    count = 0;
+  }
+
+  currentText = texts[count];
+
+  letter = currentText.slice(0, ++index);
+
+  document.querySelector(".typing").textContent = letter;
+
+  if(letter.length === currentText.length){
+
+    count++;
+    index = 0;
+
+    setTimeout(type,1500);
+
+  }else{
+
+    setTimeout(type,100);
+
+  }
+
+})();
+
+const music = document.getElementById("music");
+
+const playlist = [
+  "tntk1.mp3",
+  "https://files.catbox.moe/vkwiz1.mp3"
+];
+
+// Random bài đầu tiên
+let currentSong = Math.floor(Math.random() * playlist.length);
+
+music.src = playlist[currentSong];
+
+let playing = false;
+
+function toggleMusic(){
+
+  if(!playing){
+
+    music.play();
+    playing = true;
+
+  }else{
+
+    music.pause();
+    playing = false;
+
+  }
+
+}
+
+// Click lần đầu để phát
+window.addEventListener("click", () => {
+
+  music.play();
+  playing = true;
+
+}, { once:true });
+
+// Khi nhạc kết thúc → random bài mới
+music.addEventListener("ended", () => {
+
+  let nextSong;
+
+  do{
+
+    nextSong = Math.floor(Math.random() * playlist.length);
+
+  }while(nextSong === currentSong);
+
+  currentSong = nextSong;
+
+  music.src = playlist[currentSong];
+
+  music.play();
+
+});
+
+function showMessage(text){
+
+  const popup = document.createElement("div");
+
+  popup.className = "popup";
+
+  popup.innerText = text;
+
+  document.body.appendChild(popup);
+
+  setTimeout(() => {
+
+    popup.remove();
+
+  },2000);
+
+}
+function addMessage(){
+
+  const name =
+    document.getElementById("name").value.trim();
+
+  const message =
+    document.getElementById("message").value.trim();
+
+  const badWords = [
+
+    "ngu",
+    "óc chó",
+    "địt",
+    "cc",
+    "cặc",
+    "lồn",
+    "fuck",
+    "dm",
+    "dmm"
+
+  ];
+
+  if(name === ""){
+
+    alert("Hãy nhập tên 😄");
+    return;
+
+  }
+
+  if(message === ""){
+
+    alert("Hãy viết gì đó 😄");
+    return;
+
+  }
+
+  if(message.length < 3){
+
+    alert("Tin nhắn quá ngắn 😄");
+    return;
+
+  }
+
+  if(
+    message.includes("http") ||
+    message.includes("www.")
+  ){
+
+    alert("Không được gửi link 😄");
+    return;
+
+  }
+
+  const lower =
+    message.toLowerCase();
+
+  const found =
+    badWords.some(word =>
+      lower.includes(word)
+    );
+
+  if(found){
+
+    alert("Tin nhắn không phù hợp 😄");
+    return;
+
+  }
+
+  const data = {
+
+    name:name,
+    message:message
+
+  };
+
+  let messages =
+    JSON.parse(
+      localStorage.getItem("guestbook")
+    ) || [];
+
+  messages.unshift(data);
+
+  localStorage.setItem(
+    "guestbook",
+    JSON.stringify(messages)
+  );
+
+  renderMessages();
+
+  document.getElementById("name").value = "";
+  document.getElementById("message").value = "";
+showMessage("💌 Đã gửi lưu bút thành công!");
+
+createHeart();
+
+}
+
+function renderMessages(){
+
+  const container =
+    document.getElementById("messages");
+
+  container.innerHTML = "";
+
+  let messages =
+    JSON.parse(
+      localStorage.getItem("guestbook")
+    ) || [];
+
+  messages.forEach((data,index) => {
+
+    const box =
+      document.createElement("div");
+
+    box.className = "message";
+
+    box.innerHTML = `
+
+      <h3>${data.name}</h3>
+
+      <p>${data.message}</p>
+
+      <button onclick="deleteMessage(${index})">
+        Xóa
+      </button>
+
+    `;
+
+    container.appendChild(box);
+
+  });
+
+}
+
+function toggleGuestbook(){
+
+  const guestbook =
+    document.getElementById("guestbook");
+
+  guestbook.classList.toggle("hidden");
+
+  if(
+    !guestbook.classList.contains("hidden")
+  ){
+
+    guestbook.scrollIntoView({
+      behavior:"smooth"
+    });
+
+  }
+
+}
+function scrollToSection(id){
+
+  document
+    .getElementById(id)
+    .scrollIntoView({
+
+      behavior:"smooth"
+
+    });
+
+}
+renderMessages();
+function deleteMessage(index){
+
+  let messages =
+    JSON.parse(
+      localStorage.getItem("guestbook")
+    ) || [];
+
+  messages.splice(index,1);
+
+  localStorage.setItem(
+    "guestbook",
+    JSON.stringify(messages)
+  );
+
+  renderMessages();
+
+}
+window.addEventListener("load",()=>{
+
+  setTimeout(()=>{
+
+    document.getElementById("loader")
+      .style.opacity = "0";
+
+    setTimeout(()=>{
+
+      document.getElementById("loader")
+        .style.display = "none";
+
+    },1000);
+
+  },1800);
+
+});
+const moods = [
+
+  "🟢 Đang online và yêu đời ☘️",
+
+  "Game không nào🙃",
+
+  "💌💌💌",
+
+  "🔥 Đang cố gắng từng ngày",
+
+  "Đang tận hưởng cuộc sống!!"
+
+];
+
+let moodIndex = 0;
+
+setInterval(()=>{
+
+  moodIndex++;
+
+  if(moodIndex >= moods.length){
+
+    moodIndex = 0;
+
+  }
+
+  document.getElementById("status")
+    .innerText = moods[moodIndex];
+
+},3000);
+const today = new Date();
+
+const day =
+  today.toLocaleDateString("vi-VN");
+
+document.getElementById("dailyNote")
+.innerHTML = `
+
+📅 ${day}<br><br>
+
+💭 Hôm nay vẫn đang cố gắng
+để trở thành phiên bản tốt hơn ☘️
+
+`;
+function createHeart(){
+
+  const heart =
+    document.createElement("div");
+
+  heart.innerHTML = "✨";
+
+  heart.style.position = "fixed";
+
+  heart.style.left =
+    Math.random() * 100 + "vw";
+
+  heart.style.bottom = "0";
+
+  heart.style.fontSize = "30px";
+
+  heart.style.zIndex = "99999";
+
+  heart.style.animation =
+    "flyHeart 2s linear forwards";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },3000);
+
+}
+const notifications = [
+
+  "🔔 Có người vừa ghé thăm profile",
+
+  "☘️ Chúc bạn một ngày tốt lành",
+
+  "Cho bạn tí may mắn nè😑",
+
+  "💭 Đừng quên cố gắng mỗi ngày nhé",
+
+  "🔥 Tương lai đang chờ phía trước"
+
+];
+
+setInterval(()=>{
+
+  const box =
+    document.getElementById("notify");
+
+  const random =
+    notifications[
+      Math.floor(
+        Math.random() *
+        notifications.length
+      )
+    ];
+
+  box.innerText = random;
+
+  box.style.display = "block";
+
+  setTimeout(()=>{
+
+    box.style.display = "none";
+
+  },3000);
+
+},10000);
+const memorySection =
+document.getElementById("memorySection");
+
+const memoryVideo =
+document.getElementById("memoryVideo");
+function openMemory(){
+
+  memorySection.classList.remove("hidden");
+
+  memorySection.scrollIntoView({
+
+    behavior:"smooth"
+
+  });
+
+  music.pause();
+
+  playing = false;
+
+  memoryVideo.currentTime = 0;
+
+  memoryVideo.play();
+
+}
+
+function closeMemory(event){
+
+  if(event){
+
+    event.stopPropagation();
+
+  }
+
+  memorySection.classList.add("hidden");
+
+  memoryVideo.pause();
+
+  memoryVideo.currentTime = 0;
+
+  music.play();
+
+  playing = true;
+
+}
+
+/* click nền để đóng */
+
+memorySection.addEventListener("click",(e)=>{
+
+  if(e.target.id === "memorySection"){
+
+    closeMemory();
+
+  }
+
+});
+
+/* video kết thúc */
+
+memoryVideo.addEventListener("ended",()=>{
+
+  closeMemory();
+
+});
+
+function closeMemory(event){
+
+  if(event){
+
+    event.stopPropagation();
+
+  }
+
+  memorySection.classList.add("hidden");
+
+  memoryVideo.pause();
+
+  memoryVideo.currentTime = 0;
+
+  music.play();
+
+  playing = true;
+
+}
+</script>
+<!-- FIREBASE -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  deleteDoc,
+  doc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* CONFIG FIREBASE */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBNi1MFMC0lg4rOG18TQA94o9izwF7Rulg",
+  authDomain: "tntkzz.firebaseapp.com",
+  databaseURL: "https://tntkzz-default-rtdb.firebaseio.com",
+  projectId: "tntkzz",
+  storageBucket: "tntkzz.firebasestorage.app",
+  messagingSenderId: "262323372720",
+  appId: "1:262323372720:web:6969d9d530ec11b6cf7175",
+  measurementId: "G-VJ6MWQ2JTY"
+};
+
+/* KHỞI TẠO */
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+/* THÊM BÌNH LUẬN */
+
+window.addMessage = async function(){
+
+  const name =
+    document.getElementById("name").value.trim();
+
+  const message =
+    document.getElementById("message").value.trim();
+
+  if(name === "" || message === ""){
+
+    alert("Nhập đầy đủ 😄");
+    return;
+
+  }
+
+  await addDoc(
+    collection(db,"guestbook"),
+    {
+      name:name,
+      message:message,
+      time:Date.now()
+    }
+  );
+
+  document.getElementById("name").value = "";
+  document.getElementById("message").value = "";
+
+  showMessage("💌 Đã gửi thành công!");
+
+}
+
+/* HIỂN THỊ REALTIME */
+
+const q = query(
+  collection(db,"guestbook"),
+  orderBy("time","desc")
+);
+
+onSnapshot(q,(snapshot)=>{
+
+  const container =
+    document.getElementById("messages");
+
+  container.innerHTML = "";
+
+  snapshot.forEach((docItem)=>{
+
+    const data = docItem.data();
+
+    const box =
+      document.createElement("div");
+
+    box.className = "message";
+
+    box.innerHTML = `
+
+      <h3>${data.name}</h3>
+
+      <p>${data.message}</p>
+
+      <button onclick="deleteMessage('${docItem.id}')">
+        Xóa
+      </button>
+
+    `;
+
+    container.appendChild(box);
+
+  });
+
+});
+
+/* XOÁ */
+
+window.deleteMessage = async function(id){
+
+  await deleteDoc(doc(db,"guestbook",id));
+
+}
+
+</script>
+</body>
+
+</html>
